@@ -1,0 +1,5 @@
+from services.impl.game_service_impl import GameServiceImpl
+from services.impl.user_service_impl import UserServiceImpl
+from services.impl.genre_service_impl import GenreServiceImpl
+from services.impl.developer_service_impl import DeveloperServiceImpl
+from services.impl.review_service_impl import ReviewServiceImpl

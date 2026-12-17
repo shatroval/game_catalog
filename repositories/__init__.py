@@ -1,0 +1,6 @@
+from repositories.base_repository import BaseRepository
+from repositories.game_repository import GameRepository
+from repositories.genre_repository import GenreRepository
+from repositories.developer_repository import DeveloperRepository
+from repositories.user_repository import UserRepository
+from repositories.review_repository import ReviewRepository
