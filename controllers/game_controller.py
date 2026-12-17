@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from config.database import get_db
+from config.security import require_admin
 from models.game import Game
 from schemas.game import GameCreate, GameRead
 from services.impl.game_service_impl import GameServiceImpl
@@ -61,7 +62,11 @@ def get_game(game_id: int, controller=Depends(get_controller)):
     return to_dto(controller.find_by_id(game_id))
 
 
-@router.post("", response_model=GameRead, status_code=201)
+@router.post(
+    "", response_model=GameRead,
+    status_code=201,
+    dependencies=[Depends(require_admin)]
+)
 def create_game(
     data: GameCreate,
     controller=Depends(get_controller)
@@ -70,7 +75,10 @@ def create_game(
     return to_dto(controller.save(game))
 
 
-@router.put("/{game_id}", response_model=GameRead)
+@router.put(
+    "/{game_id}", response_model=GameRead,
+    dependencies=[Depends(require_admin)]
+)
 def update_game(
     game_id: int,
     data: GameCreate,
@@ -80,7 +88,10 @@ def update_game(
     return to_dto(game)
 
 
-@router.delete("/{game_id}", status_code=204)
+@router.delete(
+    "/{game_id}", status_code=204,
+    dependencies=[Depends(require_admin)]
+)
 def delete_game(game_id: int, controller=Depends(get_controller)):
     controller.delete_by_id(game_id)
     return Response(status_code=204)
